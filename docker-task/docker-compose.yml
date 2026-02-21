@@ -1,0 +1,64 @@
+networks:
+  site-network:
+    driver: bridge
+
+services:
+  # 1. Основной домен tomas-mart.ru
+  tomas-mart:
+    image: dockerhub.timeweb.cloud/library/nginx:alpine
+    container_name: tomas-mart.ru
+    volumes:
+      - ./sites/tomas-mart.ru:/usr/share/nginx/html:ro
+    ports:
+      - "8081:80"
+    networks:
+      - site-network
+    restart: unless-stopped
+
+  # 2. Поддомен git.tomas-mart.ru
+  git:
+    image: dockerhub.timeweb.cloud/library/nginx:alpine
+    container_name: git.tomas-mart.ru
+    volumes:
+      - ./sites/git.tomas-mart.ru:/usr/share/nginx/html:ro
+    ports:
+      - "8082:80"
+    networks:
+      - site-network
+    restart: unless-stopped
+
+  # 3. Поддомен java.tomas-mart.ru
+  java:
+    image: dockerhub.timeweb.cloud/library/nginx:alpine
+    container_name: java.tomas-mart.ru
+    volumes:
+      - ./sites/java.tomas-mart.ru:/usr/share/nginx/html:ro
+    ports:
+      - "8083:80"
+    networks:
+      - site-network
+    restart: unless-stopped
+
+  # 4. Поддомен doc.tomas-mart.ru
+  doc:
+    image: dockerhub.timeweb.cloud/library/nginx:alpine
+    container_name: doc.tomas-mart.ru
+    volumes:
+      - ./sites/doc.tomas-mart.ru:/usr/share/nginx/html:ro
+    ports:
+      - "8084:80"
+    networks:
+      - site-network
+    restart: unless-stopped
+
+  # 5. Поддомен site.tomas-mart.ru
+  site:
+    image: dockerhub.timeweb.cloud/library/nginx:alpine
+    container_name: site.tomas-mart.ru
+    volumes:
+      - ./sites/site.tomas-mart.ru:/usr/share/nginx/html:ro
+    ports:
+      - "8085:80"
+    networks:
+      - site-network
+    restart: unless-stopped
