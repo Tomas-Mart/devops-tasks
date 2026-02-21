@@ -91,8 +91,8 @@ exit
 
 **Проверка в браузере:**
 
-http://localhost:8081 (tomas-mart.ru)
-http://localhost:8082 (git.tomas-mart.ru)
-http://localhost:8083 (java.tomas-mart.ru)
-http://localhost:8084 (doc.tomas-mart.ru)
-http://localhost:8085 (site.tomas-mart.ru)
+- http://localhost:8081 — tomas-mart.ru
+- http://localhost:8082 — git.tomas-mart.ru
+- http://localhost:8083 — java.tomas-mart.ru
+- http://localhost:8084 — doc.tomas-mart.ru
+- http://localhost:8085 — site.tomas-mart.ru
